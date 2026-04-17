@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SIM Paskibraka</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
+    />
+
+    <style>
+      :root {
+        --paskibraka-red: #c8102e;
+        --page-bg: #f4f6f9;
+      }
+
+      body {
+        font-family: "Montserrat", sans-serif;
+        background-color: var(--page-bg);
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      main {
+        flex: 1;
+      }
+
+      .navbar-paskibraka {
+        background-color: var(--paskibraka-red);
+      }
+
+      .navbar-paskibraka .navbar-brand {
+        color: #fff;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.06em;
+      }
+
+      .absensi-card {
+        border: 0;
+        border-top: 5px solid var(--paskibraka-red);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      }
+
+      .absensi-title {
+        font-weight: 700;
+        text-align: center;
+      }
+
+      .page-footer {
+        padding: 0 0 1.25rem;
+        text-align: center;
+        color: #6c757d;
+        font-size: 0.875rem;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark navbar-paskibraka">
+      <div class="container-fluid">
+        <span class="navbar-brand mb-0 h1 text-white">SIM PASKIBRAKA 2026</span>
+      </div>
+    </nav>
+
+    <main class="container py-5">
+      <div class="row justify-content-center">
+        <div class="col-12 col-md-8 col-lg-6">
+          <div class="card absensi-card">
+            <div class="card-body p-4">
+              <h1 class="h4 mb-3 absensi-title">Form Absensi Geolokasi</h1>
+              <p class="text-muted mb-4">
+                Sistem Informasi Manajemen Paskibraka Kota Serang - Backend
+                Terhubung!
+              </p>
+
+              <form id="absensiForm" novalidate>
+                <div class="mb-3">
+                  <label for="nama" class="form-label">Nama Lengkap</label>
+                  <select id="nama" class="form-select" required>
+                    <option value="">Pilih Nama Anda...</option>
+                  </select>
+                </div>
+
+                <div class="mb-4">
+                  <label for="keterangan" class="form-label">Keterangan</label>
+                  <select class="form-select" id="keterangan" required>
+                    <option value="Hadir">Hadir</option>
+                    <option value="Pulang">Pulang</option>
+                  </select>
+                </div>
+
+                <button
+                  type="submit"
+                  id="submitBtn"
+                  class="btn btn-danger w-100 fw-bold"
+                >
+                  Kirim Absensi
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="page-footer">© 2026 DPPI Kota Serang - Tim Pelatih</footer>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+      crossorigin="anonymous"
+    ></script>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        var form = document.getElementById("absensiForm");
+        var namaSelect = document.getElementById("nama");
+        var submitBtn = document.getElementById("submitBtn");
+
+        function populateDropdown(daftarNama) {
+          if (!Array.isArray(daftarNama)) {
+            return;
+          }
+
+          namaSelect.innerHTML = "";
+
+          var defaultOption = document.createElement("option");
+          defaultOption.value = "";
+          defaultOption.textContent = "Pilih Nama Anda...";
+          namaSelect.appendChild(defaultOption);
+
+          daftarNama.forEach(function (nama) {
+            var option = document.createElement("option");
+            option.value = nama;
+            option.textContent = nama;
+            namaSelect.appendChild(option);
+          });
+        }
+
+        function loadDaftarNama() {
+          google.script.run
+            .withSuccessHandler(populateDropdown)
+            .withFailureHandler(function (error) {
+              var message =
+                (error && error.message) ||
+                "Gagal memuat daftar nama dari Profil_Caprov.";
+              alert(message);
+            })
+            .getDaftarCaprov();
+        }
+
+        loadDaftarNama();
+
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          var nama = namaSelect.value;
+          var keterangan = document.getElementById("keterangan").value;
+
+          if (!nama) {
+            alert("Nama Lengkap wajib dipilih.");
+            return;
+          }
+
+          if (!navigator.geolocation) {
+            alert("Browser Anda tidak mendukung geolocation.");
+            return;
+          }
+
+          submitBtn.disabled = true;
+
+          navigator.geolocation.getCurrentPosition(
+            function (position) {
+              var data = {
+                nama: nama,
+                keterangan: keterangan,
+                lat: position.coords.latitude,
+                lng: position.coords.longitude,
+              };
+
+              google.script.run
+                .withSuccessHandler(function () {
+                  alert("Absensi berhasil dikirim.");
+                  form.reset();
+                  submitBtn.disabled = false;
+                })
+                .withFailureHandler(function (error) {
+                  var message =
+                    (error && error.message) ||
+                    "Terjadi kesalahan saat menyimpan data absensi.";
+                  alert("Gagal menyimpan absensi: " + message);
+                  submitBtn.disabled = false;
+                })
+                .simpanAbsensi(data);
+            },
+            function (error) {
+              submitBtn.disabled = false;
+
+              if (error && error.code === error.PERMISSION_DENIED) {
+                alert("Izin lokasi ditolak. Mohon aktifkan lokasi lalu coba lagi.");
+                return;
+              }
+
+              alert("Gagal mengambil lokasi. Silakan coba lagi.");
+            },
+            {
+              enableHighAccuracy: true,
+              timeout: 15000,
+              maximumAge: 0,
+            }
+          );
+        });
+      });
+    </script>
+  </body>
+</html>

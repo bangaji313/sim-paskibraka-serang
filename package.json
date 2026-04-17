@@ -1,0 +1,23 @@
+{
+  "name": "sim-paskibraka-serang",
+  "version": "1.0.0",
+  "description": "![Platform](https://img.shields.io/badge/Platform-Google%20Apps%20Script-34A853?logo=googleappsscript&logoColor=white)\r ![Data Store](https://img.shields.io/badge/Data-Google%20Sheets-0F9D58?logo=googlesheets&logoColor=white)\r ![Runtime](https://img.shields.io/badge/Runtime-V8-FBBC04?logo=googlechrome&logoColor=black)\r ![Node.js](https://img.shields.io/badge/Node.js-%E2%89%A518-339933?logo=nodedotjs&logoColor=white)\r ![clasp](https://img.shields.io/badge/clasp-2.x-4285F4?logo=googlecloud&logoColor=white)\r ![Status](https://img.shields.io/badge/Status-Development-1f6feb)\r ![Domain](https://img.shields.io/badge/Domain-Kepaskibrakaan%20Kota%20Serang-0A66C2)",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/bangaji313/sim-paskibraka-serang.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/bangaji313/sim-paskibraka-serang/issues"
+  },
+  "homepage": "https://github.com/bangaji313/sim-paskibraka-serang#readme",
+  "devDependencies": {
+    "@types/google-apps-script": "^2.0.8"
+  }
+}

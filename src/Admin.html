@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard Pelatih</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
+    />
+  </head>
+  <body>
+    <nav class="navbar navbar-dark bg-dark">
+      <div class="container-fluid">
+        <span class="navbar-brand mb-0 h1">DASHBOARD PELATIH</span>
+      </div>
+    </nav>
+
+    <main class="container py-4">
+      <div class="row justify-content-center">
+        <div class="col-12 col-lg-9">
+          <div class="card shadow-sm">
+            <div class="card-body p-4">
+              <h1 class="h4 mb-3">Form Input Nilai Fisik Caprov</h1>
+              <p class="text-muted mb-4">
+                Ini halaman khusus tim pelatih untuk input fisik.
+              </p>
+
+              <form id="fisikForm" novalidate>
+                <div class="row g-3 mb-3">
+                  <div class="col-12 col-md-8">
+                    <label for="nama" class="form-label">Nama Caprov</label>
+                    <select id="nama" class="form-select" required>
+                      <option value="">Pilih Nama Anda...</option>
+                    </select>
+                  </div>
+                  <div class="col-12 col-md-4">
+                    <label for="pertemuan" class="form-label">Pertemuan Ke</label>
+                    <input
+                      type="number"
+                      class="form-control"
+                      id="pertemuan"
+                      placeholder="Contoh: 1"
+                      min="1"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div class="row g-3 mb-4">
+                  <div class="col-12 col-md-6 col-lg-4">
+                    <label for="lari" class="form-label">Lari (Putaran)</label>
+                    <input
+                      type="number"
+                      step="any"
+                      class="form-control"
+                      id="lari"
+                      required
+                    />
+                  </div>
+                  <div class="col-12 col-md-6 col-lg-4">
+                    <label for="pushup" class="form-label">Push Up</label>
+                    <input
+                      type="number"
+                      step="any"
+                      class="form-control"
+                      id="pushup"
+                      required
+                    />
+                  </div>
+                  <div class="col-12 col-md-6 col-lg-4">
+                    <label for="situp" class="form-label">Sit Up</label>
+                    <input
+                      type="number"
+                      step="any"
+                      class="form-control"
+                      id="situp"
+                      required
+                    />
+                  </div>
+                  <div class="col-12 col-md-6 col-lg-6">
+                    <label for="shuttlerun" class="form-label"
+                      >Shuttle Run (Detik)</label
+                    >
+                    <input
+                      type="number"
+                      step="any"
+                      class="form-control"
+                      id="shuttlerun"
+                      required
+                    />
+                  </div>
+                  <div class="col-12 col-md-6 col-lg-6">
+                    <label for="backup" class="form-label">Back Up</label>
+                    <input
+                      type="number"
+                      step="any"
+                      class="form-control"
+                      id="backup"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <button type="submit" id="submitBtn" class="btn btn-primary w-100">
+                  Simpan Nilai Fisik
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+      crossorigin="anonymous"
+    ></script>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        var form = document.getElementById("fisikForm");
+        var namaSelect = document.getElementById("nama");
+        var submitBtn = document.getElementById("submitBtn");
+
+        function populateDropdown(daftarNama) {
+          if (!Array.isArray(daftarNama)) {
+            return;
+          }
+
+          namaSelect.innerHTML = "";
+
+          var defaultOption = document.createElement("option");
+          defaultOption.value = "";
+          defaultOption.textContent = "Pilih Nama Anda...";
+          namaSelect.appendChild(defaultOption);
+
+          daftarNama.forEach(function (nama) {
+            var option = document.createElement("option");
+            option.value = nama;
+            option.textContent = nama;
+            namaSelect.appendChild(option);
+          });
+        }
+
+        function loadDaftarNama() {
+          google.script.run
+            .withSuccessHandler(populateDropdown)
+            .withFailureHandler(function (error) {
+              var message =
+                (error && error.message) ||
+                "Gagal memuat daftar nama dari Profil_Caprov.";
+              alert(message);
+            })
+            .getDaftarCaprov();
+        }
+
+        loadDaftarNama();
+
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+
+          var data = {
+            nama: namaSelect.value,
+            pertemuan: document.getElementById("pertemuan").value,
+            lari: document.getElementById("lari").value,
+            pushup: document.getElementById("pushup").value,
+            situp: document.getElementById("situp").value,
+            shuttlerun: document.getElementById("shuttlerun").value,
+            backup: document.getElementById("backup").value,
+          };
+
+          if (!data.nama) {
+            alert("Nama Caprov wajib dipilih.");
+            return;
+          }
+
+          submitBtn.disabled = true;
+
+          google.script.run
+            .withSuccessHandler(function () {
+              alert("Nilai fisik berhasil disimpan.");
+              form.reset();
+              submitBtn.disabled = false;
+            })
+            .withFailureHandler(function (error) {
+              var message =
+                (error && error.message) ||
+                "Terjadi kesalahan saat menyimpan nilai fisik.";
+              alert("Gagal menyimpan nilai fisik: " + message);
+              submitBtn.disabled = false;
+            })
+            .simpanNilaiFisik(data);
+        });
+      });
+    </script>
+  </body>
+</html>

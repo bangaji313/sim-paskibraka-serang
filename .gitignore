@@ -1,0 +1,45 @@
+# Node.js dependencies
+node_modules/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# clasp local credentials
+.clasprc.json
+clasprc.json
+
+# Build and coverage outputs
+dist/
+build/
+coverage/
+*.lcov
+
+# Temporary files and cache
+*.tmp
+*.temp
+tmp/
+temp/
+.cache/
+
+# OS generated files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE/editor settings
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+*.suo
+*.user
+*.swp

@@ -1,0 +1,2 @@
+const SPREADSHEET_ID = "19cDNkPlKkM0ZaavVbj_6DK-yIrS-c8RkI7KmdIaODIY";
+const FONNTE_TOKEN = "MWdzvF6cKK4nJsGrfL89";
